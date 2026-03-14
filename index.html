@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Matcha & Coffee</title>
+  <style>
+    :root {
+      --green: #4f7d5a;
+      --green-dark: #2f5a3a;
+      --green-soft: #dfeee3;
+      --cream: #f8fbf7;
+      --white: #ffffff;
+      --text: #1f2a22;
+      --muted: #647067;
+      --line: #d7e4d8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--cream);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+      border-radius: 18px;
+    }
+
+    .container {
+      width: min(1100px, 92%);
+      margin: auto;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 0;
+    }
+
+    .logo {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--green-dark);
+      letter-spacing: 0.5px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 24px;
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 12px 20px;
+      border-radius: 999px;
+      font-weight: 700;
+      transition: 0.2s ease;
+    }
+
+    .btn-primary {
+      background: var(--green);
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background: var(--green-dark);
+    }
+
+    .btn-outline {
+      border: 1px solid var(--green);
+      color: var(--green-dark);
+      background: white;
+    }
+
+    .btn-outline:hover {
+      background: var(--green-soft);
+    }
+
+    .hero {
+      padding: 80px 0 50px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 38px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      background: var(--green-soft);
+      color: var(--green-dark);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.4rem, 4vw, 4.6rem);
+      line-height: 1.05;
+      margin-bottom: 18px;
+      color: var(--green-dark);
+    }
+
+    .hero p {
+      font-size: 1.05rem;
+      color: var(--muted);
+      max-width: 560px;
+      margin-bottom: 26px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .hero-card {
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      padding: 18px;
+      box-shadow: 0 10px 35px rgba(47, 90, 58, 0.08);
+    }
+
+    .hero-visual {
+      display: grid;
+      gap: 16px;
+    }
+
+    .visual-main {
+      height: 360px;
+      border-radius: 28px;
+      background:
+        linear-gradient(rgba(79,125,90,0.08), rgba(79,125,90,0.08)),
+        url("https://images.unsplash.com/photo-1515823662972-da6a2e4d3002?auto=format&fit=crop&w=1200&q=80") center/cover no-repeat;
+      border: 1px solid var(--line);
+    }
+
+    .mini-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .mini-box {
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 18px;
+    }
+
+    .mini-box h4 {
+      color: var(--green-dark);
+      margin-bottom: 6px;
+    }
+
+    .mini-box p {
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    section {
+      padding: 70px 0;
+    }
+
+    .section-head {
+      text-align: center;
+      margin-bottom: 36px;
+    }
+
+    .section-head span {
+      color: var(--green);
+      font-weight: 700;
+      font-size: 0.9rem;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+
+    .section-head h2 {
+      font-size: clamp(2rem, 3vw, 3rem);
+      margin-top: 10px;
+      color: var(--green-dark);
+    }
+
+    .section-head p {
+      max-width: 650px;
+      margin: 12px auto 0;
+      color: var(--muted);
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 22px;
+    }
+
+    .card {
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 8px 24px rgba(47, 90, 58, 0.05);
+    }
+
+    .card-image {
+      height: 220px;
+      background-size: cover;
+      background-position: center;
+    }
+
+    .card-content {
+      padding: 18px;
+    }
+
+    .card-content h3 {
+      margin-bottom: 8px;
+      color: var(--green-dark);
+      font-size: 1.12rem;
+    }
+
+    .card-content p {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 12px;
+    }
+
+    .price {
+      font-weight: 700;
+      color: var(--green);
+    }
+
+    .story {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 34px;
+      align-items: center;
+    }
+
+    .story-image {
+      height: 420px;
+      border-radius: 28px;
+      background:
+        linear-gradient(rgba(47,90,58,0.1), rgba(47,90,58,0.1)),
+        url("https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=1200&q=80") center/cover no-repeat;
+      border: 1px solid var(--line);
+    }
+
+    .story-box {
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      padding: 30px;
+    }
+
+    .story-box h2 {
+      font-size: clamp(2rem, 3vw, 3rem);
+      color: var(--green-dark);
+      margin-bottom: 14px;
+    }
+
+    .story-box p {
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+
+    .story-points {
+      display: grid;
+      gap: 14px;
+      margin-top: 18px;
+    }
+
+    .story-points div {
+      padding: 14px 16px;
+      background: var(--green-soft);
+      border-radius: 16px;
+      color: var(--green-dark);
+      font-weight: 600;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr 0.8fr;
+      gap: 18px;
+    }
+
+    .gallery-item {
+      min-height: 260px;
+      border-radius: 24px;
+      border: 1px solid var(--line);
+      background-size: cover;
+      background-position: center;
+    }
+
+    .gallery-1 {
+      background-image: url("https://images.unsplash.com/photo-1521017432531-fbd92d768814?auto=format&fit=crop&w=1200&q=80");
+    }
+
+    .gallery-2 {
+      background-image: url("https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=1200&q=80");
+    }
+
+    .gallery-3 {
+      background-image: url("https://images.unsplash.com/photo-1517705008128-361805f42e86?auto=format&fit=crop&w=1200&q=80");
+    }
+
+    .cta {
+      text-align: center;
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 30px;
+      padding: 46px 24px;
+      box-shadow: 0 10px 30px rgba(47, 90, 58, 0.05);
+    }
+
+    .cta h2 {
+      font-size: clamp(2rem, 3vw, 3rem);
+      color: var(--green-dark);
+      margin-bottom: 14px;
+    }
+
+    .cta p {
+      color: var(--muted);
+      max-width: 650px;
+      margin: 0 auto 22px;
+    }
+
+    footer {
+      padding: 34px 0 46px;
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    .footer-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      border-top: 1px solid var(--line);
+      padding-top: 20px;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 980px) {
+      .hero-grid,
+      .story {
+        grid-template-columns: 1fr;
+      }
+
+      .menu-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .gallery-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .nav {
+        flex-direction: column;
+        gap: 14px;
+      }
+
+      .nav-links {
+        gap: 14px;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+
+      .menu-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding-top: 50px;
+      }
+
+      .visual-main,
+      .story-image {
+        height: 280px;
+      }
+
+      .hero-actions {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .btn {
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="#" class="logo">Matcha & Coffee</a>
+      <nav class="nav-links">
+        <a href="#menu">Menu</a>
+        <a href="#story">Story</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#visit">Visit</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">Fresh matcha. Smooth coffee.</span>
+          <h1>A calm café space for your daily green fix.</h1>
+          <p>
+            Inspired by modern minimalist matcha cafés, this concept blends
+            premium ceremonial matcha, soft coffee tones, and a clean white-and-green
+            atmosphere for a fresh everyday experience.
+          </p>
+          <div class="hero-actions">
+            <a href="#menu" class="btn btn-primary">Explore Menu</a>
+            <a href="#visit" class="btn btn-outline">Visit Us</a>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="visual-main hero-card"></div>
+          <div class="mini-grid">
+            <div class="mini-box">
+              <h4>Signature Matcha</h4>
+              <p>Silky, earthy, bright, and made for everyday sipping.</p>
+            </div>
+            <div class="mini-box">
+              <h4>Specialty Coffee</h4>
+              <p>Balanced espresso drinks with a soft, clean finish.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="menu">
+      <div class="container">
+        <div class="section-head">
+          <span>Menu</span>
+          <h2>Simple drinks, made beautifully</h2>
+          <p>
+            A minimal menu focused on quality ingredients, clean taste, and a soft café mood.
+          </p>
+        </div>
+
+        <div class="menu-grid">
+          <article class="card">
+            <div class="card-image" style="background-image:url('https://images.unsplash.com/photo-1515823662972-da6a2e4d3002?auto=format&fit=crop&w=1200&q=80');"></div>
+            <div class="card-content">
+              <h3>Iced Matcha Latte</h3>
+              <p>Premium matcha whisked smooth with fresh milk over ice.</p>
+              <div class="price">$6.50</div>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-image" style="background-image:url('https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=1200&q=80');"></div>
+            <div class="card-content">
+              <h3>Hot Matcha Cloud</h3>
+              <p>Warm, creamy, and softly sweet with a delicate green finish.</p>
+              <div class="price">$6.00</div>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-image" style="background-image:url('https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=1200&q=80');"></div>
+            <div class="card-content">
+              <h3>House Latte</h3>
+              <p>Classic espresso and milk with a smooth, balanced profile.</p>
+              <div class="price">$5.50</div>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-image" style="background-image:url('https://images.unsplash.com/photo-1517705008128-361805f42e86?auto=format&fit=crop&w=1200&q=80');"></div>
+            <div class="card-content">
+              <h3>Dirty Matcha</h3>
+              <p>A layered matcha and espresso drink for green tea lovers who want depth.</p>
+              <div class="price">$7.00</div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="story">
+      <div class="container story">
+        <div class="story-image"></div>
+
+        <div class="story-box">
+          <h2>Minimal, fresh, and made for slow moments</h2>
+          <p>
+            This brand concept is built around a quiet café mood: soft natural light,
+            white surfaces, leafy green tones, and drinks that look as calm as they taste.
+          </p>
+          <p>
+            The visual direction takes inspiration from modern matcha cafés on Instagram,
+            but keeps the website original, clean, and easy to expand into a real brand later.
+          </p>
+
+          <div class="story-points">
+            <div>White + green palette for a clean premium look</div>
+            <div>Matcha-forward identity with coffee support</div>
+            <div>Simple aesthetic that works for café, kiosk, or online orders</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="gallery">
+      <div class="container">
+        <div class="section-head">
+          <span>Gallery</span>
+          <h2>Soft green café mood</h2>
+          <p>
+            A visual direction focused on freshness, calm energy, and elegant everyday drinks.
+          </p>
+        </div>
+
+        <div class="gallery-grid">
+          <div class="gallery-item gallery-1"></div>
+          <div class="gallery-item gallery-2"></div>
+          <div class="gallery-item gallery-3"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="visit">
+      <div class="container">
+        <div class="cta">
+          <h2>Your daily matcha & coffee stop</h2>
+          <p>
+            Open daily for handcrafted matcha, smooth espresso, and a clean modern café atmosphere.
+            Perfect for studying, catching up, or taking a quiet break.
+          </p>
+          <a href="#" class="btn btn-primary">Order Now</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-row">
+      <div>© 2026 Matcha & Coffee</div>
+      <div>Fresh drinks • White & green aesthetic • Minimal café concept</div>
+    </div>
+  </footer>
+</body>
+</html>
